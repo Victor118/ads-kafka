@@ -3,7 +3,7 @@ package ports
 import (
 	"context"
 
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/domain"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/domain"
 )
 
 // Identities resolves information about users.

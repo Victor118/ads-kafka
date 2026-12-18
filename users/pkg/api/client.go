@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/model"
+	"github.com/Victor118/ads-kafka/common/model"
 )
 
 // ErrNotFound is returned when the requested user does not exist.

@@ -1,4 +1,4 @@
-module github.mpi-internal.com/leboncoin/backend-hiring-assessment
+module github.com/Victor118/ads-kafka
 
 go 1.26
 

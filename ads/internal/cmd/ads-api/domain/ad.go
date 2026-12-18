@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"time"
 
-	commonmodel "github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/model"
+	commonmodel "github.com/Victor118/ads-kafka/common/model"
 )
 
 // UserID is an alias for the shared user identifier type.

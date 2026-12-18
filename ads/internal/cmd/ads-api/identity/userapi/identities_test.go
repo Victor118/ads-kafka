@@ -9,9 +9,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/domain"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/identity/userapi"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/users/pkg/api"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/domain"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/identity/userapi"
+	"github.com/Victor118/ads-kafka/users/pkg/api"
 )
 
 func setupSrv(t *testing.T, handler http.HandlerFunc) *httptest.Server {

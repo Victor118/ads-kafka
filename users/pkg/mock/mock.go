@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/mock"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/model"
-	usersclient "github.mpi-internal.com/leboncoin/backend-hiring-assessment/users/pkg"
+	"github.com/Victor118/ads-kafka/common/model"
+	usersclient "github.com/Victor118/ads-kafka/users/pkg"
 )
 
 // Mock is a testify-based implementation of pkg.UserClient.

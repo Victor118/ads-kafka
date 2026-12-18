@@ -8,9 +8,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/domain"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/identity/cache"
-	mockidentity "github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/identity/mock"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/domain"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/identity/cache"
+	mockidentity "github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/identity/mock"
 )
 
 func TestGetUsername(t *testing.T) {

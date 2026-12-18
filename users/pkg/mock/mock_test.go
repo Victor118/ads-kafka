@@ -7,9 +7,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/model"
-	usersclient "github.mpi-internal.com/leboncoin/backend-hiring-assessment/users/pkg"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/users/pkg/mock"
+	"github.com/Victor118/ads-kafka/common/model"
+	usersclient "github.com/Victor118/ads-kafka/users/pkg"
+	"github.com/Victor118/ads-kafka/users/pkg/mock"
 )
 
 func TestMockListUsers(t *testing.T) {

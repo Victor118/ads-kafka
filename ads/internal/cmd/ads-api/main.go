@@ -5,13 +5,13 @@ import (
 	"log/slog"
 	"os"
 
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/dao/postgres"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/http"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/identity/cache"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/identity/userapi"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/usecase"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/httpserver"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/users/pkg/api"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/dao/postgres"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/http"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/identity/cache"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/identity/userapi"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/usecase"
+	"github.com/Victor118/ads-kafka/common/httpserver"
+	"github.com/Victor118/ads-kafka/users/pkg/api"
 )
 
 func main() {

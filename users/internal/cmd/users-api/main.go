@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/httpserver"
+	"github.com/Victor118/ads-kafka/common/httpserver"
 )
 
 type user struct {

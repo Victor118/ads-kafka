@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/model"
+	"github.com/Victor118/ads-kafka/common/model"
 )
 
 type contextKey string

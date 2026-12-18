@@ -12,9 +12,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/domain"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/usecase"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/middleware"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/domain"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/usecase"
+	"github.com/Victor118/ads-kafka/common/middleware"
 )
 
 func newCreateAdServer(fn usecase.CreateAdFunc) *httptest.Server {

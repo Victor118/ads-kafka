@@ -11,10 +11,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockdao "github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/dao/mock"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/domain"
-	mockidentity "github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/identity/mock"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/usecase"
+	mockdao "github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/dao/mock"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/domain"
+	mockidentity "github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/identity/mock"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/usecase"
 )
 
 func TestGetAdByID(t *testing.T) {

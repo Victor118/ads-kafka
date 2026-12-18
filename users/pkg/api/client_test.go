@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/users/pkg/api"
+	"github.com/Victor118/ads-kafka/users/pkg/api"
 )
 
 func newUsersServer(mux *http.ServeMux) (*httptest.Server, *api.Client) {

@@ -8,9 +8,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/dao/mock"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/domain"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/domain/ports"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/dao/mock"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/domain"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/domain/ports"
 )
 
 var ctx = context.Background()

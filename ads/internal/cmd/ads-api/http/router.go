@@ -3,8 +3,8 @@ package http
 import (
 	"net/http"
 
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/ads/internal/cmd/ads-api/usecase"
-	"github.mpi-internal.com/leboncoin/backend-hiring-assessment/common/middleware"
+	"github.com/Victor118/ads-kafka/ads/internal/cmd/ads-api/usecase"
+	"github.com/Victor118/ads-kafka/common/middleware"
 )
 
 // Usecases groups the business functions the HTTP layer depends on.
