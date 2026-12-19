@@ -3,7 +3,7 @@
   "dockerComposeFile": ["../docker-compose.yml", "docker-compose.yml"],
   "service": "dev",
   // The API is run from the dev container, so the ads-api service is not started.
-  "runServices": ["dev", "ads-database"],
+  "runServices": ["dev", "ads-database", "kafka", "kafka-init", "kafka-ui"],
   "workspaceFolder": "/workspace",
   "shutdownAction": "stopCompose",
   "remoteUser": "vscode",

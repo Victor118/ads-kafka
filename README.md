@@ -28,6 +28,14 @@ docker compose up -d
 
 This starts PostgreSQL with the schema and seed data already applied, the `ads` api (port 8080), and the `users` api (port 8081), which the `ads` api calls to resolve the username of an ad's owner.
 
+It also starts a single Kafka broker (KRaft mode, no ZooKeeper):
+
+- `kafka:19092` from the containers of the stack, `localhost:9092` from the host;
+- `kafka-init` runs `kafka/create-topics.sh`, which creates the `users.events` topic (3 partitions), then exits: topics are not auto-created, add new ones to that script;
+- Kafka UI, to browse topics, messages and consumer groups, on http://localhost:8090.
+
+The broker has no volume: `docker compose down` deletes the topics and their messages.
+
 ## Model
 
 There are 2 entities in this sample:

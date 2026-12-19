@@ -8,6 +8,9 @@ services:
       - .:/workspace:cached
     environment:
       DATABASE_URL: postgres://ads:ads@ads-database:5432/ads?sslmode=disable
+      KAFKA_BROKERS: kafka:19092
     depends_on:
       ads-database:
+        condition: service_healthy
+      kafka:
         condition: service_healthy
