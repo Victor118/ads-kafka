@@ -8,14 +8,10 @@ import (
 	"os"
 
 	"github.com/Victor118/ads-kafka/common/httpserver"
+	"github.com/Victor118/ads-kafka/users/internal/cmd/users-api/domain"
 )
 
-type user struct {
-	UserID   string `json:"user_id"`
-	Nickname string `json:"nickname"`
-}
-
-var users = []user{
+var users = []domain.User{
 	{UserID: "00000000-0000-0000-0000-000000000001", Nickname: "alice"},
 	{UserID: "00000000-0000-0000-0000-000000000002", Nickname: "bob"},
 	{UserID: "00000000-0000-0000-0000-000000000003", Nickname: "carol"},
