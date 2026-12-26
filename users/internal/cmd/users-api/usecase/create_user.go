@@ -17,18 +17,23 @@ type (
 	}
 
 	createUser struct {
-		usersRepo ports.Users
+		usersRepo      ports.Users
+		eventPublisher ports.EventPublisher
 	}
 )
 
-func NewCreateUserFunc(users ports.Users) CreateUserFunc {
-	return createUser{usersRepo: users}.createUser
+func NewCreateUserFunc(users ports.Users, eventPublisher ports.EventPublisher) CreateUserFunc {
+	return createUser{usersRepo: users, eventPublisher: eventPublisher}.createUser
 }
 
 func (c createUser) createUser(ctx context.Context, request CreateUserRequest) (string, error) {
 	user := domain.User{UserID: uuid.NewString(), Nickname: request.Nickname}
 	if err := c.usersRepo.CreateUser(ctx, user); err != nil {
 		return "", fmt.Errorf("unable to create user: %w", err)
+	}
+	event := domain.UserCreated{UserID: user.UserID, Nickname: user.Nickname}
+	if err := c.eventPublisher.PublishUserCreated(ctx, event); err != nil {
+		return "", fmt.Errorf("unable to publish user created: %w", err)
 	}
 	return user.UserID, nil
 }

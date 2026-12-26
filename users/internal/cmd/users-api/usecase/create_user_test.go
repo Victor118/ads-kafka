@@ -9,4 +9,5 @@ func TestCreateUser(t *testing.T) {
 	const nickname = "Michel"
 	s.whenCreateUser(nickname)
 	s.thenUserIsCreated(nickname)
+	s.thenUserCreatedIsPublished(nickname)
 }

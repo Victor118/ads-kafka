@@ -11,9 +11,10 @@ import (
 )
 
 type scenario struct {
-	t     *testing.T
-	ctx   context.Context
-	users *fake.UserRepo
+	t              *testing.T
+	ctx            context.Context
+	users          *fake.UserRepo
+	eventPublisher *fake.EventPublisher
 
 	userID string
 	err    error
@@ -23,9 +24,10 @@ func givenNoUsers(t *testing.T) *scenario {
 	t.Helper()
 
 	return &scenario{
-		t:     t,
-		ctx:   t.Context(),
-		users: fake.NewFakeUserRepo(),
+		t:              t,
+		ctx:            t.Context(),
+		users:          fake.NewFakeUserRepo(),
+		eventPublisher: fake.NewEventPublisher(),
 	}
 }
 
@@ -35,7 +37,7 @@ func (s *scenario) whenCreateUser(nickname string) {
 	request := usecase.CreateUserRequest{
 		Nickname: nickname,
 	}
-	s.userID, s.err = usecase.NewCreateUserFunc(s.users)(s.ctx, request)
+	s.userID, s.err = usecase.NewCreateUserFunc(s.users, s.eventPublisher)(s.ctx, request)
 }
 
 func (s *scenario) thenUserIsCreated(nickname string) {
@@ -46,4 +48,11 @@ func (s *scenario) thenUserIsCreated(nickname string) {
 	user, err := s.users.FindByID(s.ctx, s.userID)
 	require.NoError(s.t, err)
 	require.Equal(s.t, domain.User{UserID: s.userID, Nickname: nickname}, user)
+}
+
+func (s *scenario) thenUserCreatedIsPublished(nickname string) {
+	s.t.Helper()
+
+	expected := []domain.UserCreated{{UserID: s.userID, Nickname: nickname}}
+	require.Equal(s.t, expected, s.eventPublisher.UsersCreated)
 }
