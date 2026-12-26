@@ -36,7 +36,6 @@ func (s *scenario) whenCreateUser(nickname string) {
 		Nickname: nickname,
 	}
 	s.userID, s.err = usecase.NewCreateUserFunc(s.users)(s.ctx, request)
-
 }
 
 func (s *scenario) thenUserIsCreated(nickname string) {
@@ -47,5 +46,4 @@ func (s *scenario) thenUserIsCreated(nickname string) {
 	user, err := s.users.FindByID(s.ctx, s.userID)
 	require.NoError(s.t, err)
 	require.Equal(s.t, domain.User{UserID: s.userID, Nickname: nickname}, user)
-
 }

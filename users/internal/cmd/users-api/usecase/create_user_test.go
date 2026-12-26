@@ -5,9 +5,8 @@ import (
 )
 
 func TestCreateUser(t *testing.T) {
-	scenario := givenNoUsers(t)
+	s := givenNoUsers(t)
 	const nickname = "Michel"
-	scenario.whenCreateUser(nickname)
-	scenario.thenUserIsCreated(nickname)
-
+	s.whenCreateUser(nickname)
+	s.thenUserIsCreated(nickname)
 }

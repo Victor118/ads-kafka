@@ -10,7 +10,7 @@ import (
 )
 
 type (
-	CreateUseFunc func(ctx context.Context, request CreateUserRequest) (string, error)
+	CreateUserFunc func(ctx context.Context, request CreateUserRequest) (string, error)
 
 	CreateUserRequest struct {
 		Nickname string
@@ -21,7 +21,7 @@ type (
 	}
 )
 
-func NewCreateUserFunc(users ports.Users) CreateUseFunc {
+func NewCreateUserFunc(users ports.Users) CreateUserFunc {
 	return createUser{usersRepo: users}.createUser
 }
 

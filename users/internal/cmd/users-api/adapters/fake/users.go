@@ -12,7 +12,7 @@ import (
 // Fails to compile if UserRepo no longer satisfies the port.
 var _ ports.Users = (*UserRepo)(nil)
 
-// UserRepo stores users in memory. It generates their id, as the database will.
+// UserRepo stores users in memory.
 type UserRepo struct {
 	mu    sync.Mutex
 	users map[string]domain.User
@@ -23,7 +23,7 @@ func NewFakeUserRepo() *UserRepo {
 	return &UserRepo{users: make(map[string]domain.User)}
 }
 
-// CreateUser stores the user under a new id, which it returns. The id set on the given user is ignored.
+// CreateUser stores the user under the id it carries.
 func (r *UserRepo) CreateUser(_ context.Context, user domain.User) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
