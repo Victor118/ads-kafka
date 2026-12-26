@@ -26,7 +26,7 @@ type Config struct {
 func Load() Config {
 	return Config{
 		HTTPAddr:          text("HTTP_ADDR", ":8080"),
-		DatabaseURL:       text("DATABASE_URL", "postgres://ads:ads@localhost:5432/ads?sslmode=disable"),
+		DatabaseURL:       text("DATABASE_URL", "postgres://ads_app:ads_app@localhost:5432/ads?sslmode=disable"),
 		IdentityURL:       text("IDENTITY_URL", "http://localhost:8081"),
 		IdentityTimeout:   duration("IDENTITY_TIMEOUT", 2*time.Second),
 		IdentityCacheSize: integer("IDENTITY_CACHE_SIZE", 10_000),

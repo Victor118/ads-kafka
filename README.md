@@ -28,6 +28,15 @@ docker compose up -d
 
 This starts PostgreSQL with the schema and seed data already applied, the `ads` api (port 8080), and the `users` api (port 8081), which the `ads` api calls to resolve the username of an ad's owner.
 
+PostgreSQL is shared by the services, each one in its own schema and with its own role, which has no right on the schema of the other:
+
+| Service   | Schema   | Role (login / password) |
+|-----------|----------|-------------------------|
+| ads-api   | `public` | `ads_app` / `ads_app`   |
+| users-api | `users`  | `users` / `users`       |
+
+`ads` / `ads` is the superuser, for administration only. `postgres/init.sh` runs the migrations of every service on the first start of the database. Its data is kept in a Docker volume: to start again from the seed data, run `docker compose up -d --force-recreate -V ads-database`.
+
 It also starts a single Kafka broker (KRaft mode, no ZooKeeper):
 
 - `kafka:19092` from the containers of the stack, `localhost:9092` from the host;
