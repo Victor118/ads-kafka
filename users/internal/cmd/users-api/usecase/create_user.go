@@ -17,13 +17,12 @@ type (
 	}
 
 	createUser struct {
-		usersRepo      ports.Users
-		eventPublisher ports.EventPublisher
+		transactor ports.Transactor
 	}
 )
 
-func NewCreateUserFunc(users ports.Users, eventPublisher ports.EventPublisher) CreateUserFunc {
-	return createUser{usersRepo: users, eventPublisher: eventPublisher}.createUser
+func NewCreateUserFunc(transactor ports.Transactor) CreateUserFunc {
+	return createUser{transactor: transactor}.createUser
 }
 
 func (c createUser) createUser(ctx context.Context, request CreateUserRequest) (string, error) {
@@ -31,12 +30,21 @@ func (c createUser) createUser(ctx context.Context, request CreateUserRequest) (
 	if err != nil {
 		return "", err
 	}
-	if err := c.usersRepo.CreateUser(ctx, user); err != nil {
-		return "", fmt.Errorf("unable to create user: %w", err)
+
+	err = c.transactor.WithinTx(ctx, func(users ports.Users, events ports.EventPublisher) error {
+		if err := users.CreateUser(ctx, user); err != nil {
+			return fmt.Errorf("unable to create user: %w", err)
+		}
+		event := domain.UserCreated{UserID: user.UserID, Nickname: user.Nickname}
+		if err := events.PublishUserCreated(ctx, event); err != nil {
+			return fmt.Errorf("unable to publish user created: %w", err)
+		}
+		return nil
+	})
+
+	if err != nil {
+		return "", err
 	}
-	event := domain.UserCreated{UserID: user.UserID, Nickname: user.Nickname}
-	if err := c.eventPublisher.PublishUserCreated(ctx, event); err != nil {
-		return "", fmt.Errorf("unable to publish user created: %w", err)
-	}
+
 	return user.UserID, nil
 }

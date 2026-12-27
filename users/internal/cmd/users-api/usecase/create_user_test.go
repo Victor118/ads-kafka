@@ -25,3 +25,14 @@ func TestCreateUserBlankNicknameFail(t *testing.T) {
 	s.thenUserWithoutNicknameRefused()
 	s.thenNoEventIsPublished()
 }
+
+func TestCreateUserPublicationFail(t *testing.T) {
+	s := givenNoUsers(t)
+	s.givenEventPublicationFail()
+
+	s.whenCreateUser("Michel")
+
+	s.thenCreationFails()
+	s.thenNoUserIsStored()
+	s.thenNoEventIsPublished()
+}

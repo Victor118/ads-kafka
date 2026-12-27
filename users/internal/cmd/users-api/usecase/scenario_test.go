@@ -2,6 +2,7 @@ package usecase_test
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/Victor118/ads-kafka/users/internal/cmd/users-api/adapters/fake"
@@ -37,7 +38,8 @@ func (s *scenario) whenCreateUser(nickname string) {
 	request := usecase.CreateUserRequest{
 		Nickname: nickname,
 	}
-	s.userID, s.err = usecase.NewCreateUserFunc(s.users, s.eventPublisher)(s.ctx, request)
+	fakeTransactor := fake.NewTransactor(s.users, s.eventPublisher)
+	s.userID, s.err = usecase.NewCreateUserFunc(fakeTransactor)(s.ctx, request)
 }
 
 func (s *scenario) thenUserIsCreated(nickname string) {
@@ -67,4 +69,22 @@ func (s *scenario) thenNoEventIsPublished() {
 	s.t.Helper()
 
 	require.Empty(s.t, s.eventPublisher.UsersCreated)
+}
+
+func (s *scenario) givenEventPublicationFail() {
+	s.t.Helper()
+
+	s.eventPublisher.FailWith(errors.New("publication failed"))
+}
+
+func (s *scenario) thenCreationFails() {
+	s.t.Helper()
+
+	require.Error(s.t, s.err)
+}
+
+func (s *scenario) thenNoUserIsStored() {
+	s.t.Helper()
+
+	require.Zero(s.t, s.users.Count())
 }
