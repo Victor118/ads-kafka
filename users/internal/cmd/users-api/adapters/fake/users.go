@@ -3,6 +3,7 @@ package fake
 
 import (
 	"context"
+	"fmt"
 	"sync"
 
 	"github.com/Victor118/ads-kafka/users/internal/cmd/users-api/domain"
@@ -23,10 +24,15 @@ func NewFakeUserRepo() *UserRepo {
 	return &UserRepo{users: make(map[string]domain.User)}
 }
 
-// CreateUser stores the user under the id it carries.
+// CreateUser stores the user under the id it carries. Like the primary key of the database, it refuses an id already used.
 func (r *UserRepo) CreateUser(_ context.Context, user domain.User) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+
+	if _, ok := r.users[user.UserID]; ok {
+		return fmt.Errorf("user %s already exists", user.UserID)
+	}
+
 	r.users[user.UserID] = user
 
 	return nil
@@ -44,4 +50,10 @@ func (r *UserRepo) FindByID(_ context.Context, id string) (domain.User, error) {
 	}
 
 	return user, nil
+}
+
+func (r *UserRepo) Count() int {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return len(r.users)
 }
