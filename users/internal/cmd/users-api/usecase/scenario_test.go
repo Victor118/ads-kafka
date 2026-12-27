@@ -56,3 +56,15 @@ func (s *scenario) thenUserCreatedIsPublished(nickname string) {
 	expected := []domain.UserCreated{{UserID: s.userID, Nickname: nickname}}
 	require.Equal(s.t, expected, s.eventPublisher.UsersCreated)
 }
+
+func (s *scenario) thenUserWithoutNicknameRefused() {
+	s.t.Helper()
+
+	require.ErrorIs(s.t, s.err, domain.ErrInvalidUser)
+}
+
+func (s *scenario) thenNoEventIsPublished() {
+	s.t.Helper()
+
+	require.Empty(s.t, s.eventPublisher.UsersCreated)
+}

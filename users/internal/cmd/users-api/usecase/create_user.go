@@ -27,7 +27,10 @@ func NewCreateUserFunc(users ports.Users, eventPublisher ports.EventPublisher) C
 }
 
 func (c createUser) createUser(ctx context.Context, request CreateUserRequest) (string, error) {
-	user := domain.User{UserID: uuid.NewString(), Nickname: request.Nickname}
+	user, err := domain.NewUser(uuid.NewString(), request.Nickname)
+	if err != nil {
+		return "", err
+	}
 	if err := c.usersRepo.CreateUser(ctx, user); err != nil {
 		return "", fmt.Errorf("unable to create user: %w", err)
 	}
